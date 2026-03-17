@@ -453,6 +453,97 @@
             animation: pulse 2s ease-in-out infinite;
         }
 
+        /* ===== GROUP PHOTO SECTION ===== */
+        .photo-section {
+            padding: 4rem 2rem;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .photo-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--burgundy);
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .photo-section h2.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.15s;
+        }
+
+        .photo-subtitle.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-frame {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 0.6rem;
+            border-radius: 4px;
+            box-shadow:
+                0 2px 8px rgba(44, 36, 32, 0.06),
+                0 15px 45px rgba(44, 36, 32, 0.1);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.3s;
+        }
+
+        .photo-frame.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 6px;
+            border: 1.5px solid var(--gold-light);
+            pointer-events: none;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .photo-caption {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--text-soft);
+            margin-top: 1.5rem;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.8s ease 0.5s;
+        }
+
+        .photo-caption.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* ===== SCREENSHOT SECTION ===== */
         .screenshot-section {
             max-width: 450px;
@@ -795,6 +886,17 @@
         </div>
     </section>
 
+    <!-- Group Photo -->
+    <section class="photo-section" id="photo">
+        <div class="section-ornament">— 📸 —</div>
+        <h2 data-animate>A Moment to Remember</h2>
+        <p class="photo-subtitle" data-animate>From the celebrations</p>
+        <div class="photo-frame" data-animate>
+            <img src="IMG_6263.JPG" alt="Group photo with Shikhar and Mridula at their wedding">
+        </div>
+        <p class="photo-caption" data-animate>Together with love 💕</p>
+    </section>
+
     <!-- Gift Reveal -->
     <section class="gift-section" id="gift">
         <h2 data-animate>Your Gift Awaits</h2>
@@ -811,18 +913,7 @@
 
         <div class="screenshot-section" id="screenshotReveal">
             <div class="screenshot-frame">
-                <!-- Replace the placeholder below with your UPI screenshot -->
-                <!-- To add your screenshot:
-                     1. Save your UPI screenshot as "upi-screenshot.png" or "upi-screenshot.jpg" in this same folder
-                     2. Uncomment the <img> line below
-                     3. Delete or comment out the <div class="screenshot-placeholder"> block
-                -->
-                <!-- <img src="upi-screenshot.png" alt="UPI Payment Screenshot"> -->
-                <div class="screenshot-placeholder">
-                    <span class="icon">📱</span>
-                    <span>UPI Payment Screenshot</span>
-                    <span class="hint">Replace this with your screenshot</span>
-                </div>
+                <img src="UPI screenshot.png" alt="UPI Payment Screenshot">
             </div>
         </div>
     </section>
